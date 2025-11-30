@@ -2,45 +2,10 @@ import { useState, useRef, useEffect } from "react";
 import DashboardLayout from "../layouts/dashboard-layout";
 import { Card, CardBody, CardHeader, Button, Chip } from "@heroui/react";
 import { Send, Bot, User, AlertCircle, CheckCircle2, Info } from "lucide-react";
-
-interface Message {
-  id: string;
-  type: "user" | "bot";
-  content: string;
-  timestamp: Date;
-  severity?: "info" | "warning" | "danger";
-}
-
-interface QuickAction {
-  id: string;
-  label: string;
-  emoji: string;
-}
-
-const quickActions: QuickAction[] = [
-  { id: "symptoms", label: "J'ai des symptômes", emoji: "🤒" },
-  { id: "prevention", label: "Comment me protéger ?", emoji: "🛡️" },
-  { id: "vaccine", label: "Info vaccination", emoji: "💉" },
-  { id: "centers", label: "Trouver un centre", emoji: "📍" }
-];
-
-const symptomQuestions = [
-  {
-    question: "Avez-vous de la fièvre (>38°C) ?",
-    responses: ["Oui", "Non", "Je ne sais pas"]
-  },
-  {
-    question: "Ressentez-vous des douleurs musculaires ou articulaires ?",
-    responses: ["Oui, intenses", "Oui, légères", "Non"]
-  },
-  {
-    question: "Avez-vous une toux ?",
-    responses: ["Oui, sèche", "Oui, grasse", "Non"]
-  }
-];
+import { ChatMessage, quickActions, symptomQuestions } from "@/data/mockData";
 
 export default function ChatbotPage() {
-  const [messages, setMessages] = useState<Message[]>([
+  const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "1",
       type: "bot",
@@ -64,7 +29,7 @@ export default function ChatbotPage() {
   }, [messages]);
 
   const addMessage = (content: string, type: "user" | "bot", severity?: "info" | "warning" | "danger") => {
-    const newMessage: Message = {
+    const newMessage: ChatMessage = {
       id: Date.now().toString(),
       type,
       content,

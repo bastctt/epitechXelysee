@@ -129,7 +129,7 @@ export default function DashboardPage() {
                     <Users className="w-6 h-6 text-success" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Ma Famille</h3>
+                    <h3 className="font-semibold text-foreground mb-1">Ma famille</h3>
                     <p className="text-sm text-default-600">Gérer les carnets</p>
                   </div>
                 </div>

@@ -59,6 +59,19 @@ export interface VaccinationCenter {
   nextAvailability?: string;
 }
 
+export interface FamilyMember {
+  id: string;
+  firstName: string;
+  lastName: string;
+  relationship: string;
+  birthDate: string;
+  riskLevel: "faible" | "modéré" | "élevé";
+  vaccinated: boolean;
+  lastVaccineDate?: string;
+  nextVaccineDate?: string;
+  avatar?: string;
+}
+
 // Mock User Data
 export const mockUser: User = {
   id: '1',
@@ -70,7 +83,7 @@ export const mockUser: User = {
   address: '12 Rue de la Convention',
   city: 'Paris',
   postalCode: '75015',
-  avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+  avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
   hasChildren: true,
   age: 43
 };
@@ -116,6 +129,15 @@ export const vaccinationRecords: VaccinationRecord[] = [
     location: 'Pharmacie des Lilas, Paris 15e',
     nextDose: '2025-10-15',
     isUpToDate: true
+  },
+  {
+    id: '2',
+    vaccineId: 'pneumococcal',
+    vaccineName: 'Pneumocoque',
+    date: '2023-06-20',
+    location: 'Cabinet Dr. Martin, Paris 15e',
+    nextDose: '2026-03-10',
+    isUpToDate: false
   },
   {
     id: '3',
@@ -164,7 +186,7 @@ export const getRecommendations = (user: User): VaccinationRecommendation[] => {
     recommendations.push({
       id: 'rec-family',
       vaccine: vaccines.find(v => v.id === 'flu')!,
-      reason: 'Protégez votre famille : vous avez des enfants en bas âge',
+      reason: 'Protégez votre famille et vos enfants en bas âge',
       urgency: 'recommended'
     });
   }
@@ -342,4 +364,328 @@ export const regionalData: RegionalData[] = [
   { name: 'Grand Est', incidence: 72, status: 'Pré-épidémique', color: 'warning' },
   { name: 'Provence-Alpes-Côte d\'Azur', incidence: 55, status: 'Modéré', color: 'warning' },
   { name: 'Bretagne', incidence: 28, status: 'Calme', color: 'success' }
+];
+
+// Gamification Interfaces
+export interface Badge {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  unlocked: boolean;
+  unlockedDate?: string;
+  rarity: "common" | "rare" | "epic" | "legendary";
+}
+
+export interface Challenge {
+  id: string;
+  title: string;
+  description: string;
+  progress: number;
+  total: number;
+  points: number;
+  completed: boolean;
+}
+
+export interface Leaderboard {
+  rank: number;
+  name: string;
+  city: string;
+  points: number;
+  vaccinated: boolean;
+  avatar: string;
+}
+
+export interface UserStats {
+  totalPoints: number;
+  level: number;
+  nextLevelPoints: number;
+  rank: number;
+  badgesUnlocked: number;
+  totalBadges: number;
+}
+
+// Chatbot Interfaces
+export interface ChatMessage {
+  id: string;
+  type: "user" | "bot";
+  content: string;
+  timestamp: Date;
+  severity?: "info" | "warning" | "danger";
+}
+
+export interface QuickAction {
+  id: string;
+  label: string;
+  emoji: string;
+}
+
+export interface SymptomQuestion {
+  question: string;
+  responses: string[];
+}
+
+// Alerts Interface
+export interface Alert {
+  id: string;
+  type: "warning" | "info" | "success";
+  title: string;
+  message: string;
+  region: string;
+  date: string;
+  level: "faible" | "modéré" | "élevé" | "très élevé";
+}
+
+// Family Members Data
+export const mockFamily: FamilyMember[] = [
+  {
+    id: "1",
+    firstName: "Jean",
+    lastName: "Dupont",
+    relationship: "Moi-même",
+    birthDate: "1980-05-15",
+    riskLevel: "modéré",
+    vaccinated: true,
+    lastVaccineDate: "2024-10-15",
+    nextVaccineDate: "2025-10-15",
+    avatar: "https://randomuser.me/api/portraits/men/32.jpg"
+  },
+  {
+    id: "2",
+    firstName: "Marie",
+    lastName: "Dupont",
+    relationship: "Conjoint(e)",
+    birthDate: "1982-08-22",
+    riskLevel: "faible",
+    vaccinated: true,
+    lastVaccineDate: "2024-10-20",
+    nextVaccineDate: "2025-10-20",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
+  },
+  {
+    id: "3",
+    firstName: "Lucas",
+    lastName: "Dupont",
+    relationship: "Enfant",
+    birthDate: "2023-06-15",
+    riskLevel: "élevé",
+    vaccinated: false,
+    avatar: "https://images.unsplash.com/photo-1518155317743-a8ff43ea6a5f?w=150&h=150&fit=crop"
+  },
+  {
+    id: "5",
+    firstName: "Emma",
+    lastName: "Dupont",
+    relationship: "Enfant",
+    birthDate: "2020-07-18",
+    riskLevel: "modéré",
+    vaccinated: true,
+    lastVaccineDate: "2024-11-05",
+    nextVaccineDate: "2025-11-05",
+    avatar: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=150&h=150&fit=crop"
+  },
+  {
+    id: "4",
+    firstName: "Françoise",
+    lastName: "Martin",
+    relationship: "Parent",
+    birthDate: "1955-11-30",
+    riskLevel: "élevé",
+    vaccinated: true,
+    lastVaccineDate: "2024-09-05",
+    nextVaccineDate: "2025-09-05",
+    avatar: "https://source.unsplash.com/MMhazsT2wtM/150x150"
+  }
+];
+
+// Gamification Data
+export const userStats: UserStats = {
+  totalPoints: 850,
+  level: 5,
+  nextLevelPoints: 1000,
+  rank: 127,
+  badgesUnlocked: 8,
+  totalBadges: 15
+};
+
+export const badges: Badge[] = [
+  {
+    id: "1",
+    name: "Premier Pas",
+    description: "Créer votre compte Vacci+",
+    icon: "🎯",
+    unlocked: true,
+    unlockedDate: "2024-09-15",
+    rarity: "common"
+  },
+  {
+    id: "2",
+    name: "Protecteur",
+    description: "Se faire vacciner contre la grippe",
+    icon: "💉",
+    unlocked: true,
+    unlockedDate: "2024-10-15",
+    rarity: "rare"
+  },
+  {
+    id: "3",
+    name: "Famille Protégée",
+    description: "Vacciner toute sa famille",
+    icon: "👨‍👩‍👧‍👦",
+    unlocked: true,
+    unlockedDate: "2024-10-20",
+    rarity: "epic"
+  },
+  {
+    id: "4",
+    name: "Ambassadeur",
+    description: "Parrainer 5 personnes",
+    icon: "🌟",
+    unlocked: false,
+    rarity: "legendary"
+  },
+  {
+    id: "5",
+    name: "Régularité",
+    description: "Se connecter 7 jours d'affilée",
+    icon: "📅",
+    unlocked: true,
+    unlockedDate: "2024-11-01",
+    rarity: "rare"
+  },
+  {
+    id: "6",
+    name: "Citoyen Modèle",
+    description: "Signaler 10 symptômes pour aider la recherche",
+    icon: "🏛️",
+    unlocked: false,
+    rarity: "epic"
+  }
+];
+
+export const challenges: Challenge[] = [
+  {
+    id: "1",
+    title: "Partage ton expérience",
+    description: "Partage ton expérience de vaccination sur les réseaux sociaux",
+    progress: 0,
+    total: 1,
+    points: 50,
+    completed: false
+  },
+  {
+    id: "2",
+    title: "Consulte tes alertes",
+    description: "Consulte les alertes épidémiologiques 5 fois",
+    progress: 3,
+    total: 5,
+    points: 100,
+    completed: false
+  },
+  {
+    id: "3",
+    title: "Champion du mois",
+    description: "Sois dans le top 100 de ta région ce mois-ci",
+    progress: 127,
+    total: 100,
+    points: 200,
+    completed: false
+  }
+];
+
+export const leaderboard: Leaderboard[] = [
+  {
+    rank: 1,
+    name: "Sophie Martin",
+    city: "Lyon",
+    points: 2450,
+    vaccinated: true,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop"
+  },
+  {
+    rank: 2,
+    name: "Pierre Durant",
+    city: "Lyon",
+    points: 2280,
+    vaccinated: true,
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop"
+  },
+  {
+    rank: 3,
+    name: "Claire Dubois",
+    city: "Villeurbanne",
+    points: 2150,
+    vaccinated: true,
+    avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&h=150&fit=crop"
+  },
+  {
+    rank: 4,
+    name: "Marc Lefevre",
+    city: "Lyon",
+    points: 1980,
+    vaccinated: true,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop"
+  },
+  {
+    rank: 5,
+    name: "Julie Moreau",
+    city: "Caluire",
+    points: 1850,
+    vaccinated: true,
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop"
+  }
+];
+
+// Chatbot Data
+export const quickActions: QuickAction[] = [
+  { id: "symptoms", label: "J'ai des symptômes", emoji: "🤒" },
+  { id: "prevention", label: "Comment me protéger ?", emoji: "🛡️" },
+  { id: "vaccine", label: "Info vaccination", emoji: "💉" },
+  { id: "centers", label: "Trouver un centre", emoji: "📍" }
+];
+
+export const symptomQuestions: SymptomQuestion[] = [
+  {
+    question: "Avez-vous de la fièvre (>38°C) ?",
+    responses: ["Oui", "Non", "Je ne sais pas"]
+  },
+  {
+    question: "Ressentez-vous des douleurs musculaires ou articulaires ?",
+    responses: ["Oui, intenses", "Oui, légères", "Non"]
+  },
+  {
+    question: "Avez-vous une toux ?",
+    responses: ["Oui, sèche", "Oui, grasse", "Non"]
+  }
+];
+
+// Alerts Data
+export const mockAlerts: Alert[] = [
+  {
+    id: "1",
+    type: "warning",
+    title: "Activité grippale en hausse",
+    message: "L'activité grippale augmente dans votre région. Pensez à vous faire vacciner si ce n'est pas déjà fait.",
+    region: "Auvergne-Rhône-Alpes",
+    date: "Il y a 2 heures",
+    level: "élevé"
+  },
+  {
+    id: "2",
+    type: "info",
+    title: "Campagne de vaccination prolongée",
+    message: "La campagne de vaccination contre la grippe est prolongée jusqu'au 28 février 2025.",
+    region: "National",
+    date: "Il y a 1 jour",
+    level: "modéré"
+  },
+  {
+    id: "3",
+    type: "success",
+    title: "Vaccins disponibles près de chez vous",
+    message: "3 nouvelles pharmacies proposent le vaccin antigrippal à moins de 2km de votre domicile.",
+    region: "Lyon 3ème",
+    date: "Il y a 3 jours",
+    level: "faible"
+  }
 ];

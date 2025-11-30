@@ -1,48 +1,8 @@
 import { useState } from "react";
 import DashboardLayout from "../layouts/dashboard-layout";
-import { Card, CardBody, CardHeader, Switch, Button, Chip } from "@heroui/react";
+import { Card, CardBody, CardHeader, Switch, Chip } from "@heroui/react";
 import { Bell, MapPin, AlertTriangle, CheckCircle, Settings } from "lucide-react";
-import { mockUser } from "@/data/mockData";
-
-interface Alert {
-  id: string;
-  type: "warning" | "info" | "success";
-  title: string;
-  message: string;
-  region: string;
-  date: string;
-  level: "faible" | "modéré" | "élevé" | "très élevé";
-}
-
-const mockAlerts: Alert[] = [
-  {
-    id: "1",
-    type: "warning",
-    title: "Activité grippale en hausse",
-    message: "L'activité grippale augmente dans votre région. Pensez à vous faire vacciner si ce n'est pas déjà fait.",
-    region: "Auvergne-Rhône-Alpes",
-    date: "Il y a 2 heures",
-    level: "élevé"
-  },
-  {
-    id: "2",
-    type: "info",
-    title: "Campagne de vaccination prolongée",
-    message: "La campagne de vaccination contre la grippe est prolongée jusqu'au 28 février 2025.",
-    region: "National",
-    date: "Il y a 1 jour",
-    level: "modéré"
-  },
-  {
-    id: "3",
-    type: "success",
-    title: "Vaccins disponibles près de chez vous",
-    message: "3 nouvelles pharmacies proposent le vaccin antigrippal à moins de 2km de votre domicile.",
-    region: "Lyon 3ème",
-    date: "Il y a 3 jours",
-    level: "faible"
-  }
-];
+import { mockUser, mockAlerts } from "@/data/mockData";
 
 export default function AlertesPage() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -81,7 +41,7 @@ export default function AlertesPage() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Mes Alertes</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Mes alertes et paramètres</h1>
           <p className="text-default-600">
             Restez informé de l'activité grippale dans votre région
           </p>

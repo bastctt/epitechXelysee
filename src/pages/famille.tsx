@@ -2,68 +2,7 @@ import { useState } from "react";
 import DashboardLayout from "../layouts/dashboard-layout";
 import { Card, CardBody, CardHeader, Button, Avatar, Chip, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Input, Select, SelectItem, useDisclosure } from "@heroui/react";
 import { Users, Plus, Shield, Calendar, AlertCircle, CheckCircle } from "lucide-react";
-
-interface FamilyMember {
-  id: string;
-  firstName: string;
-  lastName: string;
-  relationship: string;
-  birthDate: string;
-  riskLevel: "faible" | "modéré" | "élevé";
-  vaccinated: boolean;
-  lastVaccineDate?: string;
-  nextVaccineDate?: string;
-  avatar?: string;
-}
-
-const mockFamily: FamilyMember[] = [
-  {
-    id: "1",
-    firstName: "Jean",
-    lastName: "Dupont",
-    relationship: "Moi-même",
-    birthDate: "1980-05-15",
-    riskLevel: "modéré",
-    vaccinated: true,
-    lastVaccineDate: "2024-10-15",
-    nextVaccineDate: "2025-10-15",
-    avatar: "https://i.pravatar.cc/150?img=12"
-  },
-  {
-    id: "2",
-    firstName: "Marie",
-    lastName: "Dupont",
-    relationship: "Conjoint(e)",
-    birthDate: "1982-08-22",
-    riskLevel: "faible",
-    vaccinated: true,
-    lastVaccineDate: "2024-10-20",
-    nextVaccineDate: "2025-10-20",
-    avatar: "https://i.pravatar.cc/150?img=5"
-  },
-  {
-    id: "3",
-    firstName: "Lucas",
-    lastName: "Dupont",
-    relationship: "Enfant",
-    birthDate: "2015-03-10",
-    riskLevel: "modéré",
-    vaccinated: false,
-    avatar: "https://i.pravatar.cc/150?img=8"
-  },
-  {
-    id: "4",
-    firstName: "Françoise",
-    lastName: "Martin",
-    relationship: "Parent",
-    birthDate: "1955-11-30",
-    riskLevel: "élevé",
-    vaccinated: true,
-    lastVaccineDate: "2024-09-05",
-    nextVaccineDate: "2025-09-05",
-    avatar: "https://i.pravatar.cc/150?img=9"
-  }
-];
+import { mockFamily, FamilyMember } from "@/data/mockData";
 
 export default function FamillePage() {
   const [family, setFamily] = useState<FamilyMember[]>(mockFamily);
@@ -134,7 +73,8 @@ export default function FamillePage() {
     const age = calculateAge(newMember.birthDate);
     let riskLevel: "faible" | "modéré" | "élevé" = "faible";
     if (age >= 65) riskLevel = "élevé";
-    else if (age < 5) riskLevel = "modéré";
+    else if (age < 2) riskLevel = "élevé"; // Nourrissons
+    else if (age >= 2 && age <= 5) riskLevel = "modéré";
 
     const member: FamilyMember = {
       id: Date.now().toString(),
@@ -158,7 +98,7 @@ export default function FamillePage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Ma Famille</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-2">Ma famille</h1>
             <p className="text-default-600">
               Gérez les carnets de vaccination de toute votre famille
             </p>
@@ -217,6 +157,51 @@ export default function FamillePage() {
             </CardBody>
           </Card>
         </div>
+
+        {/* Recommendations */}
+        <Card className="border border-warning/20 bg-warning/5 shadow-none">
+          <CardHeader className="border-b border-warning/20 p-6">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 text-warning" />
+              <h2 className="text-xl font-bold text-foreground">Recommandations</h2>
+            </div>
+          </CardHeader>
+          <CardBody className="p-6">
+            <ul className="space-y-3">
+              {family.filter(m => !m.vaccinated).length > 0 && (
+                <li className="flex items-start gap-2">
+                  <span className="text-warning mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>{family.filter(m => !m.vaccinated).length} membre(s)</strong> de votre famille n'est pas encore vacciné(e) contre la grippe.
+                    Pensez à prendre rendez-vous.
+                  </span>
+                </li>
+              )}
+              {family.filter(m => m.riskLevel === "élevé" && !m.vaccinated).length > 0 && (
+                <li className="flex items-start gap-2">
+                  <span className="text-danger mt-1">•</span>
+                  <span className="text-foreground">
+                    <strong>Priorité haute :</strong> Les membres à risque élevé doivent se faire vacciner rapidement.
+                  </span>
+                </li>
+              )}
+              {family.filter(m => {
+                if (!m.nextVaccineDate) return false;
+                const daysUntil = Math.floor(
+                  (new Date(m.nextVaccineDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+                );
+                return daysUntil < 30 && daysUntil > 0;
+              }).length > 0 && (
+                <li className="flex items-start gap-2">
+                  <span className="text-warning mt-1">•</span>
+                  <span className="text-foreground">
+                    Des rappels de vaccination arrivent bientôt pour certains membres de votre famille.
+                  </span>
+                </li>
+              )}
+            </ul>
+          </CardBody>
+        </Card>
 
         {/* Family Members */}
         <Card className="border border-default-200 shadow-none">
@@ -298,51 +283,6 @@ export default function FamillePage() {
                 );
               })}
             </div>
-          </CardBody>
-        </Card>
-
-        {/* Recommendations */}
-        <Card className="border border-warning/20 bg-warning/5 shadow-none">
-          <CardHeader className="border-b border-warning/20 p-6">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-warning" />
-              <h2 className="text-xl font-bold text-foreground">Recommandations</h2>
-            </div>
-          </CardHeader>
-          <CardBody className="p-6">
-            <ul className="space-y-3">
-              {family.filter(m => !m.vaccinated).length > 0 && (
-                <li className="flex items-start gap-2">
-                  <span className="text-warning mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>{family.filter(m => !m.vaccinated).length} membre(s)</strong> de votre famille n'est pas encore vacciné(e) contre la grippe.
-                    Pensez à prendre rendez-vous.
-                  </span>
-                </li>
-              )}
-              {family.filter(m => m.riskLevel === "élevé" && !m.vaccinated).length > 0 && (
-                <li className="flex items-start gap-2">
-                  <span className="text-danger mt-1">•</span>
-                  <span className="text-foreground">
-                    <strong>Priorité haute :</strong> Les membres à risque élevé doivent se faire vacciner rapidement.
-                  </span>
-                </li>
-              )}
-              {family.filter(m => {
-                if (!m.nextVaccineDate) return false;
-                const daysUntil = Math.floor(
-                  (new Date(m.nextVaccineDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
-                );
-                return daysUntil < 30 && daysUntil > 0;
-              }).length > 0 && (
-                <li className="flex items-start gap-2">
-                  <span className="text-warning mt-1">•</span>
-                  <span className="text-foreground">
-                    Des rappels de vaccination arrivent bientôt pour certains membres de votre famille.
-                  </span>
-                </li>
-              )}
-            </ul>
           </CardBody>
         </Card>
       </div>

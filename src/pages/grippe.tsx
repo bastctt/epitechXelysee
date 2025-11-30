@@ -9,7 +9,7 @@ export default function GrippePage() {
         {/* Header */}
         <div>
           <h1 className="text-3xl font-bold text-foreground mb-2">
-            Surveillance de la Grippe en France
+            Surveillance de la grippe en France
           </h1>
           <p className="text-default-600">
             Données épidémiologiques et prévisions en temps réel

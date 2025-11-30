@@ -119,8 +119,8 @@ export default function LoginPage() {
         </div>
 
         <div className="mt-8 text-center text-xs text-default-400">
-          <p className="font-medium">République Française © 2025</p>
-          <p className="mt-1">Ministère de la Santé et de la Prévention</p>
+          <p className="mt-1">Une initiative portée par les étudiants d’Epitech Lyon</p>
+          <p className="font-medium">BMHAFI © 2025</p>
         </div>
       </div>
     </div>

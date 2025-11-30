@@ -10,9 +10,8 @@ import {
   Dropdown,
   DropdownMenu,
   Avatar,
-  Badge,
 } from "@heroui/react";
-import { LogOut, User, MapPin, Home, Bell, Activity } from "lucide-react";
+import { LogOut, User, MapPin, Home, Bell, Activity, HouseHeart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { mockUser } from "@/data/mockData";
 import frenchflag from "@/assets/francelogo.png";
@@ -34,15 +33,19 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
         </NavbarBrand>
 
-        <NavbarContent className="hidden md:flex gap-8" justify="center">
+        <NavbarContent className="hidden md:flex gap-2" justify="center">
           <NavbarItem isActive={isActive('/dashboard')}>
             <Link
               href="/dashboard"
-              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                isActive('/dashboard')
-                  ? 'text-primary'
-                  : 'text-default-600 hover:text-foreground'
-              }`}
+              className={`
+                flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+                transition-all duration-200 ease-in-out
+                ${
+                  isActive('/dashboard')
+                    ? 'text-primary bg-primary/10 '
+                    : 'text-default-600 hover:text-foreground hover:bg-default-100'
+                }
+              `}
             >
               <Home size={18} />
               <span>Accueil</span>
@@ -51,11 +54,15 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <NavbarItem isActive={isActive('/centers')}>
             <Link
               href="/centers"
-              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                isActive('/centers')
-                  ? 'text-primary'
-                  : 'text-default-600 hover:text-foreground'
-              }`}
+              className={`
+                flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+                transition-all duration-200 ease-in-out
+                ${
+                  isActive('/centers')
+                    ? 'text-primary bg-primary/10 '
+                    : 'text-default-600 hover:text-foreground hover:bg-default-100'
+                }
+              `}
             >
               <MapPin size={18} />
               <span>Points de vaccination</span>
@@ -64,46 +71,29 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <NavbarItem isActive={isActive('/grippe')}>
             <Link
               href="/grippe"
-              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                isActive('/grippe')
-                  ? 'text-primary'
-                  : 'text-default-600 hover:text-foreground'
-              }`}
+              className={`
+                flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+                transition-all duration-200 ease-in-out
+                ${
+                  isActive('/grippe')
+                    ? 'text-primary bg-primary/10 '
+                    : 'text-default-600 hover:text-foreground hover:bg-default-100'
+                }
+              `}
             >
               <Activity size={18} />
               <span>Surveillance Grippe</span>
             </Link>
           </NavbarItem>
-          <NavbarItem isActive={isActive('/profile')}>
-            <Link
-              href="/profile"
-              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                isActive('/profile')
-                  ? 'text-primary'
-                  : 'text-default-600 hover:text-foreground'
-              }`}
-            >
-              <User size={18} />
-              <span>Mon profil</span>
-            </Link>
-          </NavbarItem>
         </NavbarContent>
 
         <NavbarContent as="div" justify="end" className="gap-4">
-          <Badge content="2" color="danger" size="sm" placement="top-right" shape="circle">
-            <button
-              onClick={() => navigate('/alertes')}
-              className="p-2 hover:bg-default-100 rounded-full transition-colors cursor-pointer"
-            >
-              <Bell size={20} className="text-default-600" />
-            </button>
-          </Badge>
 
           <Dropdown placement="bottom-end">
             <DropdownTrigger>
               <Avatar
                 as="button"
-                className="transition-transform cursor-pointer"
+                className="transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
                 name={`${mockUser.firstName} ${mockUser.lastName}`}
                 size="sm"
                 src={mockUser.avatar}
@@ -116,17 +106,16 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 <p className="font-semibold">Connecté en tant que</p>
                 <p className="font-medium text-primary">{mockUser.email}</p>
               </DropdownItem>
-              <DropdownItem key="dashboard" startContent={<Home size={16} />} href="/dashboard">
-                Tableau de bord
-              </DropdownItem>
-              <DropdownItem key="centers" startContent={<MapPin size={16} />} href="/centers">
-                Points de vaccination
-              </DropdownItem>
-              <DropdownItem key="grippe" startContent={<Activity size={16} />} href="/grippe">
-                Surveillance Grippe
-              </DropdownItem>
+
               <DropdownItem key="settings" startContent={<User size={16} />} href="/profile">
                 Mon profil
+              </DropdownItem>
+              <DropdownItem key="famille" startContent={<HouseHeart size={16} />} href="/famille">
+                Ma famille
+              </DropdownItem>
+
+              <DropdownItem key="alertes" startContent={<Bell size={16} />} href="/alertes">
+                Alertes
               </DropdownItem>
               <DropdownItem
                 key="logout"
